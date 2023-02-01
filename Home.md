@@ -7,4 +7,4 @@ with this credit card.
 
 This token is designed to be used in conjunction with Guesty's [Open API](https://open-api-docs.guesty.com/) or [Booking Engine API](https://booking-api-docs.guesty.com/)
 
-![form-example.png](images/form-example.png)
+[[images/form-example.png]]
