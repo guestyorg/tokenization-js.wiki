@@ -4,30 +4,18 @@ Add a script tag to your application ``head`` or ``body``.
 This loads ``guestyTokenization`` object to the global ``window`` scope of the browser
 
 ```html
-<script src="https://pay.guesty.com/tokenization/js/v1.js"></script>
+<script src="https://pay.guesty.com/tokenization/v1/init.js"></script>
 ```
 
 #### Note: To be PCI-compliant, you must load the SDK directly from https://pay.guesty.com. You cannot include it in a bundle or host it yourself
 
 ### Use it as an ES module
 
+See [tokenization-js](https://github.com/guestyorg/tokenization-js) 
+
 ```sh
 npm install @guesty/tokenization-js
 ```
-
-Advantages of loading the SDK as a module:
-
-- loads script asynchronously to ensure page rendering isn't blocked
-- returns a Promise to know when script loading is complete
-- resolves to ``null`` if called in a server environment
-
-### loadScript(options?)
-
-- accepts an `options` object to configure script URL and attributes
-- returns a Promise that resolves with `window.guestyTokenization` after the SDK is finished loading
-
-#### options
-- `env` - the environment to load the SDK from. Supported values: 'sandbox', 'production'. Defaults to 'production'
 
 ```js
 import { loadScript } from "@guesty/tokenization-js";
