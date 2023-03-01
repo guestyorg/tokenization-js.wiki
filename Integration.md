@@ -1,7 +1,7 @@
-### Manually include a script tag
+### Manually Include a Script Tag
 
 Add a script tag to your application ``head`` or ``body``.
-This loads ``guestyTokenization`` object to the global ``window`` scope of the browser
+This loads the ``guestyTokenization`` object to the global ``window`` scope of the browser.
 
 ```html
 <script src="https://pay.guesty.com/tokenization/v1/init.js"></script>
@@ -9,9 +9,9 @@ This loads ``guestyTokenization`` object to the global ``window`` scope of the b
 
 #### Note: To be PCI-compliant, you must load the SDK directly from https://pay.guesty.com. You cannot include it in a bundle or host it yourself
 
-### Use it as an ES module
+### Use it as an ES Module
 
-See [tokenization-js](https://github.com/guestyorg/tokenization-js) 
+See [tokenization-js](https://github.com/guestyorg/tokenization-js) for more information.
 
 ```sh
 npm install @guesty/tokenization-js
@@ -28,15 +28,14 @@ try {
 }
 ```
 
-Add container element to your page for the iframe to be rendered in
+Add a container element to your page within which the iframe will be rendered:
 
 ```html
 <div id="guesty-tokenization-container"></div>
 ```
 
-Call ``guestyTokenization.render(options)`` function to render the iframe in the container element
-
-See [Reference](https://github.com/guestyorg/tokenization-js/wiki/Reference) for all customization options
+Call the ``guestyTokenization.render(options)`` function to render the iframe in the container element.
+See [Reference](https://github.com/guestyorg/tokenization-js/wiki/Reference) for all customization options.
 
 ```js
 try {
@@ -52,7 +51,7 @@ try {
 
 ```
 
-Call guestyTokenization.submit() function to submit the form
+Call the ``guestyTokenization.submit()`` function to submit the form:
 
 ```js
 try {

@@ -1,14 +1,20 @@
 ## ``guestyTokenization.render(options)``
 
-Renders the Guesty Tokenization form in the provided container element.
+Renders the Guesty tokenization form in the provided container element.
 The form is rendered in an iframe to ensure PCI compliance.
 
 Returns a Promise that resolves after the iframe is loaded or rejects if the iframe fails to load.
 
-### options
+### Options
 
-- ``containerId`` (required) - the id of the container element to render the iframe in
-- ``providerId`` (required) - the id of the payment provider to render the form for
+- ``containerId`` (required)
+
+The ID of the container element within which the iframe will be rendered.
+
+- ``providerId`` (required)
+
+The ID of the payment provider for which the form is rendered.
+
 - ``onStatusChange`` (optional)
 
 A callback function to be called when the validity of the form changes. Boolean value will be passed as an argument
@@ -19,7 +25,9 @@ const onStatusChange = (isValid) => {
 }
 ```
 
-- ``styles`` (optional) - an object containing style variables to be applied to the form
+- ``styles`` (optional)
+
+An object containing style variables to apply to the form.
 
 | Variable                    | Description                                               |
 |-----------------------------|-----------------------------------------------------------|
@@ -44,36 +52,35 @@ Provide initial customer information that will be displayed in the tokenization 
 
 - ``showInitialValuesToggle`` (optional)
 
-Show checkbox to toggle between initial values and empty fields. Default is ``false``.
+Show checkbox to toggle between initial values and empty fields. The default is ``false``.
 
 - ``initialValuesToggleLabel`` (optional)
 
-Label for the initial values toggle checkbox. Default is ``Same as guest``.
+Label for the initial values toggle checkbox. The default is ``Same as guest``.
 
 - ``sections`` (optional)
 
-Change the order of the form sections. Default is ``["cardholderName", "paymentDetails", "billingAddress"]``.
+Change the order of the form sections. The default is ``["cardholderName", "paymentDetails", "billingAddress"]``.
 
 - ``showSupportedCards`` (optional)
 
-Display section with a list of supported card brands at the top of the form. Default is ``true``.
+Display section with a list of supported card brands at the top of the form. The default is ``true``.
 
 - ``showPciCompliantLink`` (optional)
 
-Display a PCI compliance note at the bottom of the form. Default is ``true``.
+Display a PCI compliance note at the bottom of the form. The default is ``true``.
 
 ## ``guestyTokenization.validate()``
 
-Triggers validation of the form fields and displays error messages if any.
-
+Triggers the validation of the form fields and displays error messages if any. 
 Returns void.
 
 ## ``guestyTokenization.submit()``
 
-Triggers validation of the form fields and displays error messages if any.
+Triggers the validation of the form fields and displays error messages if any.
 If there are no errors, submits the form and returns a Promise that resolves with the token or rejects with an error.
 
 
 ## ``guestyTokenization.destroy()``
 
-Destroys the iframe and removes it from the DOM. Removes all event listeners 
+Destroys the iframe and removes it from the DOM. Removes all event listeners.
