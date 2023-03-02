@@ -3,19 +3,19 @@
 Renders the Guesty tokenization form in the provided container element.
 The form is rendered in an iframe to ensure PCI compliance.
 
-Returns a Promise that resolves after the iframe is loaded or rejects if the iframe fails to load.
+Returns a Promise that resolves after the iframe is loaded or is rejected if the iframe fails to load.
 
 ### Options
 
-- ``containerId`` (required)
+**``containerId`` (required)**
 
 The ID of the container element within which the iframe will be rendered.
 
-- ``providerId`` (required)
+**``providerId`` (required)**
 
 The ID of the payment provider for which the form is rendered.
 
-- ``onStatusChange`` (optional)
+**``onStatusChange`` (optional)**
 
 A callback function to be called when the validity of the form changes. Boolean value will be passed as an argument
 
@@ -25,7 +25,7 @@ const onStatusChange = (isValid) => {
 }
 ```
 
-- ``styles`` (optional)
+**``styles`` (optional)**
 
 An object containing style variables to apply to the form.
 
@@ -46,27 +46,27 @@ An object containing style variables to apply to the form.
 | ``colorBackgroundError``    | Background color of the form input when there is an error |
 | ``colorBackgroundDisabled`` | Background color of the form input when disabled          |
 
-- ``initialValues`` (optional)
+**``initialValues`` (optional)**
 
 Provide initial customer information that will be displayed in the tokenization form. The form will render with empty fields if not provided.
 
-- ``showInitialValuesToggle`` (optional)
+**``showInitialValuesToggle`` (optional)**
 
 Show checkbox to toggle between initial values and empty fields. The default is ``false``.
 
-- ``initialValuesToggleLabel`` (optional)
+**``initialValuesToggleLabel`` (optional)**
 
 Label for the initial values toggle checkbox. The default is ``Same as guest``.
 
-- ``sections`` (optional)
+**``sections`` (optional)**
 
 Change the order of the form sections. The default is ``["cardholderName", "paymentDetails", "billingAddress"]``.
 
-- ``showSupportedCards`` (optional)
+**``showSupportedCards`` (optional)**
 
 Display section with a list of supported card brands at the top of the form. The default is ``true``.
 
-- ``showPciCompliantLink`` (optional)
+**``showPciCompliantLink`` (optional)**
 
 Display a PCI compliance note at the bottom of the form. The default is ``true``.
 
