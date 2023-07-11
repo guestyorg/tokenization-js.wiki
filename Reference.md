@@ -15,6 +15,14 @@ The ID of the container element within which the iframe will be rendered.
 
 The ID of the payment provider for which the form is rendered.
 
+**``amount`` (required)**
+
+Amount of the future payment.
+
+**``currency`` (required)**
+
+Currency code of the future payment (e.g. "USD", "GBP"...).
+
 **``onStatusChange`` (optional)**
 
 A callback function to be called when the validity of the form changes. Boolean value will be passed as an argument
