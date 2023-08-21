@@ -78,7 +78,7 @@ Returns void.
 ## ``guestyTokenization.submit()``
 
 Triggers the validation of the form fields and displays error messages if any.
-If there are no errors, submits the form and returns a Promise that resolves with the token or rejects with an error.
+If there are no errors, submits the form and returns a Promise that resolves with the payment method or rejects with an error.
 
 
 ## ``guestyTokenization.destroy()``

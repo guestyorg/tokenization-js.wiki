@@ -55,8 +55,8 @@ Call the ``guestyTokenization.submit()`` function to submit the form:
 
 ```js
 try {
-    const token = guestyTokenization.submit();
-    // Process token via Guesty's API
+    const paymentMethod = guestyTokenization.submit();
+    // Process payment method via Guesty's API
 } catch (e) {
     console.error("Failed to submit the Guesty Tokenization form", e);
 }
