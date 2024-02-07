@@ -14,7 +14,7 @@ This loads the ``guestyTokenization`` object to the global ``window`` scope of t
 See [tokenization-js](https://github.com/guestyorg/tokenization-js) for more information.
 
 ```sh
-npm install @guesty/tokenization-js
+npm install @guestyorg/tokenization-js
 ```
 
 ```js
