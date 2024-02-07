@@ -45,12 +45,16 @@ An object containing style variables to apply to the form.
 | ``fontSizeLg``              | Font size used for large text on the form                 |
 | ``fontWeightRegular``       | Font weight for regular text                              |
 | ``fontWeightBold``          | Font weight for bold text                                 |
+| ``borderRadius``            | Border radius of the form input                           |
+| ``inputHeight``             | Height of the form input                                  |
+| ``inputPadding``            | Padding of the form input                                 |
 | ``colorText``               | Primary text color used throughout the form               |
 | ``colorTextError``          | Text color used for error messages                        |
 | ``colorPlaceholder``        | Input placeholder color                                   |
 | ``colorBorder``             | Border color of the form input                            |
 | ``colorBorderError``        | Border color of the form input when there is an error     |
 | ``colorBorderHover``        | Border color of the form input when hovered               |
+| ``colorFormBackground``     | Background color of the form                              |
 | ``colorBackgroundError``    | Background color of the form input when there is an error |
 | ``colorBackgroundDisabled`` | Background color of the form input when disabled          |
 
