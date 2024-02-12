@@ -62,6 +62,126 @@ An object containing style variables to apply to the form.
 
 Provide initial customer information that will be displayed in the tokenization form. The form will render with empty fields if not provided.
 
+| Field         | Description                                    |
+|---------------|------------------------------------------------|
+| ``firstName`` | Cardholder's first name                        |
+| ``lastName``  | Cardholder's last name                         |
+| ``street``    | Cardholder's street address                    |
+| ``city``      | Cardholder's city                              |
+| ``zipCode``   | Cardholder's ZIP code                          |
+| ``country``   | Cardholder's country (ISO 3166-1 alpha-2 code) |
+| ``state``     | Cardholder's state (see values below)          |
+
+#### Codes for the names of the principal subdivisions (e.g., provinces or states)
+
+<details>
+  <summary>Australia</summary>
+
+| Code | Subdivision name             |
+|------|------------------------------|
+| ACT  | Australian Capital Territory |
+| JBT  | Jervis Bay Territory         |
+| NSW  | New South Wales              |
+| NT   | Northern Territory           |
+| QLD  | Queensland                   |
+| SA   | South Australia              |
+| TAS  | Tasmania                     |
+| VIC  | Victoria                     |
+| WA   | Western Australia            |
+
+</details>
+
+<details>
+  <summary>Canada</summary>
+
+| Code | Subdivision name          |
+|------|---------------------------|
+| AB   | Alberta                   |
+| BC   | British Columbia          |
+| MB   | Manitoba                  |
+| NB   | New Brunswick             |
+| NF   | Newfoundland and Labrador |
+| NS   | Nova Scotia               |
+| NT   | Northwest Territories     |
+| NU   | Nunavut                   |
+| ON   | Ontario                   |
+| PE   | Prince Edward Island      |
+| QC   | Quebec                    |
+| SK   | Saskatchewan              |
+| YT   | Yukon                     |
+
+</details>
+
+<details>
+  <summary>United States</summary>
+
+| Code | Subdivision name               |
+|------|--------------------------------|
+| AL   | Alabama                        |
+| AK   | Alaska                         |
+| AS   | American Samoa                 |
+| AZ   | Arizona                        |
+| AA   | Armed Forces Americas          |
+| AE   | Armed Forces Other             |
+| AP   | Armed Forces Pacific           |
+| AR   | Arkansas                       |
+| CA   | California                     |
+| CO   | Colorado                       |
+| CT   | Connecticut                    |
+| DE   | Delaware                       |
+| DC   | District of Columbia           |
+| FM   | Federated States of Micronesia |
+| FL   | Florida                        |
+| GA   | Georgia                        |
+| GU   | Guam                           |
+| HI   | Hawaii                         |
+| ID   | Idaho                          |
+| IL   | Illinois                       |
+| IN   | Indiana                        |
+| IA   | Iowa                           |
+| KS   | Kansas                         |
+| KY   | Kentucky                       |
+| LA   | Louisiana                      |
+| MP   | Northern Mariana Islands       |
+| ME   | Maine                          |
+| MD   | Maryland                       |
+| MH   | Marshall Islands               |
+| MA   | Massachusetts                  |
+| MI   | Michigan                       |
+| MN   | Minnesota                      |
+| MS   | Mississippi                    |
+| MO   | Missouri                       |
+| MT   | Montana                        |
+| NE   | Nebraska                       |
+| NV   | Nevada                         |
+| NH   | New Hampshire                  |
+| NJ   | New Jersey                     |
+| NM   | New Mexico                     |
+| NY   | New York                       |
+| NC   | North Carolina                 |
+| ND   | North Dakota                   |
+| OH   | Ohio                           |
+| OK   | Oklahoma                       |
+| OR   | Oregon                         |
+| PW   | Palau                          |
+| PA   | Pennsylvania                   |
+| PR   | Puerto Rico                    |
+| RI   | Rhode Island                   |
+| SC   | South Carolina                 |
+| SD   | South Dakota                   |
+| TN   | Tennessee                      |
+| TX   | Texas                          |
+| UT   | Utah                           |
+| VT   | Vermont                        |
+| VI   | Virgin Islands                 |
+| VA   | Virginia                       |
+| WA   | Washington                     |
+| WV   | West Virginia                  |
+| WI   | Wisconsin                      |
+| WY   | Wyoming                        |
+
+</details>
+
 **``showInitialValuesToggle`` (optional)**
 
 Show checkbox to toggle between initial values and empty fields. The default is ``false``.
