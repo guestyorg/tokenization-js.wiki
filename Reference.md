@@ -55,6 +55,7 @@ An object containing style variables to apply to the form.
 | ``colorBorderError``        | Border color of the form input when there is an error     |
 | ``colorBorderHover``        | Border color of the form input when hovered               |
 | ``colorFormBackground``     | Background color of the form                              |
+| ``colorBackground``         | Background color of the form input                        |
 | ``colorBackgroundError``    | Background color of the form input when there is an error |
 | ``colorBackgroundDisabled`` | Background color of the form input when disabled          |
 
