@@ -1,3 +1,5 @@
+#### Note: To be PCI-compliant, you must load the SDK directly from https://pay.guesty.com (either by adding a script tag or using the ES module). You cannot include it in a bundle or host it yourself.
+
 ### Manually Include a Script Tag
 
 Add a script tag to your application ``head`` or ``body``.
@@ -6,8 +8,6 @@ This loads the ``guestyTokenization`` object to the global ``window`` scope of t
 ```html
 <script src="https://pay.guesty.com/tokenization/v1/init.js"></script>
 ```
-
-#### Note: To be PCI-compliant, you must load the SDK directly from https://pay.guesty.com. You cannot include it in a bundle or host it yourself
 
 ### Use it as an ES Module
 
