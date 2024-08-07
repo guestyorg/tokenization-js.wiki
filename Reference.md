@@ -203,9 +203,75 @@ Display section with a list of supported card brands at the top of the form. The
 
 Display a PCI compliance note at the bottom of the form. The default is ``true``.
 
+**``inputsConfig`` (optional)**
+
+Customize the form inputs. 
+
+```
+{
+  [inputName]: {
+    label: string,
+    placeholder: string
+  }
+}
+```
+
+<details>
+  <summary>Default values</summary>
+
+```
+{
+  firstName: {
+    label: 'First name',
+    placeholder: 'First name'
+  },
+  lastName: {
+    label: 'Last name',
+    placeholder: 'Last name'
+  },
+  cardHolderId: {
+    label: 'Card holder ID (Israeli citizens)',
+    placeholder: 'ID number'
+  },
+  cardNumber: {
+    label: 'Credit card number',
+    placeholder: '****-****-****-1234'
+  },
+  expirationDate: {
+    label: 'Expiration date',
+    placeholder: 'MM/YY'
+  },
+  csc: {
+    label: 'CVV', // based on credit card type,
+    placeholder: 'CVV' // based on credit card type
+  },
+  street: {
+    label: 'Street',
+    placeholder: 'Street'
+  },
+  city: {
+    label: 'City',
+    placeholder: 'City'
+  },
+  country: {
+    label: 'Country',
+    placeholder: 'Country'
+  },
+  state: {
+    label: 'State',
+    placeholder: 'State'
+  },
+  zipCode: {
+    label: 'Zip code',
+    placeholder: 'Zip code'
+  }
+}
+```
+</details>
+
 ## ``guestyTokenization.validate()``
 
-Triggers the validation of the form fields and displays error messages if any. 
+Triggers the validation of the form fields and displays error messages if any.
 Returns void.
 
 ## ``guestyTokenization.submit()``
