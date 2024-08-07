@@ -18,7 +18,7 @@ npm install @guestyorg/tokenization-js
 ```
 
 ```js
-import { loadScript } from "@guesty/tokenization-js";
+import { loadScript } from "@guestyorg/tokenization-js";
 
 try {
     const guestyTokenization = await loadScript();
