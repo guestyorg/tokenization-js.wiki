@@ -5,7 +5,7 @@ The form is rendered in an iframe to ensure PCI compliance.
 
 Returns a Promise that resolves after the iframe is loaded or is rejected if the iframe fails to load.
 
-### Options
+**Options**
 
 **``containerId`` (required)**
 
@@ -14,14 +14,6 @@ The ID of the container element within which the iframe will be rendered.
 **``providerId`` (required)**
 
 The ID of the payment provider for which the form is rendered.
-
-**``amount`` (required)**
-
-Amount of the future payment.
-
-**``currency`` (required)**
-
-Currency code of the future payment (e.g. "USD", "GBP"...).
 
 **``onStatusChange`` (optional)**
 
@@ -73,7 +65,7 @@ Provide initial customer information that will be displayed in the tokenization 
 | ``country``   | Cardholder's country (ISO 3166-1 alpha-2 code) |
 | ``state``     | Cardholder's state (see values below)          |
 
-#### Codes for the names of the principal subdivisions (e.g., provinces or states)
+**Codes for the names of the principal subdivisions (e.g., provinces or states)**
 
 <details>
   <summary>Australia</summary>
@@ -274,11 +266,53 @@ Customize the form inputs.
 Triggers the validation of the form fields and displays error messages if any.
 Returns void.
 
-## ``guestyTokenization.submit()``
+## ``guestyTokenization.submit(payload)``
 
 Triggers the validation of the form fields and displays error messages if any.
 If there are no errors, submits the form and returns a Promise that resolves with the payment method or rejects with an error.
 
+**Payload**
+
+**``amount`` (required)**
+
+Amount of the future payment.
+
+**``currency`` (required)**
+
+Currency code of the future payment (e.g. "USD", "GBP"...).
+
+**``listingId`` (required)**
+
+The ID of the property being booked.
+
+<details>
+  <summary>Option 1</summary>
+
+**``quoteId`` (required)**
+
+The ID of the reservation quote created via [Booking Engine API](https://booking-api-docs.guesty.com/).
+
+**``guest`` (required)**
+
+An object containing guest details.
+
+* **``guest.firstName`` (required)**
+
+* **``guest.lastName`` (required)**
+
+* **``guest.email`` (optional)**
+
+* **``guest.phone`` (optional)**
+</details>
+
+<details>
+  <summary>Option 2</summary>
+
+**``reservationId`` (required)**
+
+The ID of the reservation created via [Open API](https://open-api-docs.guesty.com/).
+
+</details>
 
 ## ``guestyTokenization.destroy()``
 
