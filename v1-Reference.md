@@ -61,7 +61,7 @@ An object containing style variables to apply to the form.
 
 **``lang`` (optional)**
 
-Display language of the form elements. Supported languages:
+Display language of the form elements. The default is `en-US`. Supported languages:
 
 | Lang      | Description            |
 |-----------|------------------------|

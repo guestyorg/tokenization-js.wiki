@@ -53,14 +53,14 @@ An object containing style variables to apply to the form.
 
 **``lang`` (optional)**
 
-Display language of the form elements. Supported languages:
+Display language of the form elements. The default is `en-US`. Supported languages:
 
-| Lang      | Description            |
-|-----------|------------------------|
-| ``en-US`` | English                |
-| ``es-ES`` | Spanish                |
-| ``it-IT`` | Italian                |
-| ``pt-PT`` | Portuguese             |
+| Lang      | Description  |
+|-----------|--------------|
+| ``en-US`` | English      |
+| ``es-ES`` | Spanish      |
+| ``it-IT`` | Italian      |
+| ``pt-PT`` | Portuguese   |
 
 **``initialValues`` (optional)**
 
