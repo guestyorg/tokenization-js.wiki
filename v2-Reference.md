@@ -51,6 +51,17 @@ An object containing style variables to apply to the form.
 | ``colorBackgroundError``    | Background color of the form input when there is an error |
 | ``colorBackgroundDisabled`` | Background color of the form input when disabled          |
 
+**``lang`` (optional)**
+
+Display language of the form elements. Supported languages:
+
+| Lang      | Description            |
+|-----------|------------------------|
+| ``en-US`` | English                |
+| ``es-ES`` | Spanish                |
+| ``it-IT`` | Italian                |
+| ``pt-PT`` | Portuguese             |
+
 **``initialValues`` (optional)**
 
 Provide initial customer information that will be displayed in the tokenization form. The form will render with empty fields if not provided.
