@@ -296,6 +296,10 @@ Currency code of the future payment (e.g. "USD", "GBP"...).
 
 The ID of the property being booked.
 
+**``partnerId`` (optional)**
+
+The ID of the partner which creates the upsell
+
 <details>
   <summary>Option 1</summary>
 
