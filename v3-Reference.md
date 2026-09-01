@@ -162,7 +162,9 @@ For ACH, the payload is ignored and an empty object is sent internally.
 
 ### Card payload
 
-Instant charge with `reservationId`:
+Pass **`reservationId`** when tokenizing against an existing reservation, or **`quoteId`** with **`guest`** when tokenizing in the context of a quote
+
+With `reservationId`:
 
 ```js
 {
@@ -171,11 +173,11 @@ Instant charge with `reservationId`:
   listingId: 'LISTING_ID',
   reservationId: 'RESERVATION_ID',
   apiVersion: 'v3',
-  method: 'verify'
+  method: 'verify_no_3ds'
 }
 ```
 
-Quote checkout with `quoteId` and `guest`:
+With `quoteId` and `guest`:
 
 ```js
 {
@@ -190,20 +192,20 @@ Quote checkout with `quoteId` and `guest`:
     phone: '+15551234567'
   },
   apiVersion: 'v3',
-  method: 'verify'
+  method: 'verify_no_3ds'
 }
 ```
 
 | Field            | Required | Notes |
 |------------------|----------|-------|
 | `listingId`      | Yes*     | Required unless `apiVersion: 'v2'` |
-| `reservationId`  | One of   | Use for instant charge on an existing reservation |
-| `quoteId`        | One of   | Use for quote checkout; requires `guest.firstName` and `guest.lastName` |
+| `reservationId`  | One of   | Use when a reservation already exists |
+| `quoteId`        | One of   | Use when tokenizing in the context of a quote; requires `guest.firstName` and `guest.lastName` |
 | `amount`         | Yes      | Payment amount |
 | `currency`       | Yes      | Payment currency (e.g. `'USD'`) |
 | `guest`          | Conditional | Required when using `quoteId` |
 | `apiVersion`     | No       | `'v2'` or `'v3'` (default behavior is v3) |
-| `method`         | No       | `'verify'` |
+| `method`         | No       | `'verify'` (default) or `'verify_no_3ds'`. Use `'verify_no_3ds'` when tokenizing ahead of an instant charge — 3DS authentication is handled later during the charge via `handle3DSChallenge`, not at tokenization time. Applies with either `reservationId` or `quoteId`. |
 
 ### ACH payload
 
@@ -250,10 +252,11 @@ The Promise rejects when:
 
 ### Instant charge flow
 
-Typical sequence for instant charge with 3DS:
+Typical sequence when tokenizing with `method: 'verify_no_3ds'` and charging immediately after (instant charge):
 
 1. `render()` — show the tokenization form
-2. `submit()` — tokenize and create the payment
-3. If the backend returns `threeDSChallenge`, call `handle3DSChallenge({ threeDSChallenge })`
-4. Send the challenge result to your backend verify endpoint
-5. `destroy()` when done
+2. `submit()` — tokenize the payment method (`quoteId` or `reservationId` depending on your integration)
+3. Create/charge the reservation on your backend using the returned payment method
+4. If the backend returns `threeDSChallenge`, call `handle3DSChallenge({ threeDSChallenge })`
+5. Send the challenge result to your backend verify endpoint
+6. `destroy()` when done

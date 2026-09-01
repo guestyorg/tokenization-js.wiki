@@ -49,13 +49,21 @@ await guestyTokenization.render({
 Call `guestyTokenization.submit(payload)` to submit the form:
 
 ```js
-// Card flow example
+// Card tokenization ahead of instant charge — 3DS is handled during the charge step
 const cardPaymentMethod = await guestyTokenization.submit({
   amount: 100,
   currency: 'USD',
   listingId: 'LISTING_ID',
-  reservationId: 'RESERVATION_ID',
+  quoteId: 'QUOTE_ID',
+  guest: {
+    firstName: 'John',
+    lastName: 'Doe',
+  },
+  method: 'verify_no_3ds',
 });
+
+// Then create/charge the reservation on your backend using cardPaymentMethod._id
+```
 
 // ACH flow example
 // ACH submit payload is empty in SDK v3.
