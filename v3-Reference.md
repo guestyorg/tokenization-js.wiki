@@ -162,14 +162,33 @@ For ACH, the payload is ignored and an empty object is sent internally.
 
 ### Card payload
 
+Instant charge with `reservationId`:
+
 ```js
 {
   amount: 100,
   currency: 'USD',
   listingId: 'LISTING_ID',
-  reservationId: 'RESERVATION_ID', // use reservationId or quoteId
-  // quoteId: 'QUOTE_ID',
-  // guest: { firstName: 'John', lastName: 'Doe', email: 'john@example.com', phone: '+15551234567' },
+  reservationId: 'RESERVATION_ID',
+  apiVersion: 'v3',
+  method: 'verify'
+}
+```
+
+Quote checkout with `quoteId` and `guest`:
+
+```js
+{
+  amount: 100,
+  currency: 'USD',
+  listingId: 'LISTING_ID',
+  quoteId: 'QUOTE_ID',
+  guest: {
+    firstName: 'John',
+    lastName: 'Doe',
+    email: 'john@example.com',
+    phone: '+15551234567'
+  },
   apiVersion: 'v3',
   method: 'verify'
 }
