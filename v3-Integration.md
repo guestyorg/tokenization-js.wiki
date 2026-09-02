@@ -63,7 +63,6 @@ const cardPaymentMethod = await guestyTokenization.submit({
 });
 
 // Then create/charge the reservation on your backend using cardPaymentMethod._id
-```
 
 // ACH flow example
 // ACH submit payload is empty in SDK v3.
