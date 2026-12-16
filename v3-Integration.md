@@ -77,9 +77,99 @@ const challengeResult = await guestyTokenization.handle3DSChallenge({
 });
 
 // Pass the result to your backend to finish authorization
-await verifyPayment({ paymentId: paymentResponse.payment._id, threeDSResult: challengeResult });
+await verifyPayment({
+  paymentId: paymentResponse.payment._id,
+  threeDSResult: challengeResult,
+});
 ```
 
 When you are done, call `guestyTokenization.destroy()`.
 
 See [Reference](https://github.com/guestyorg/tokenization-js/wiki/v3-Reference) for the full instant charge and 3DS flow.
+
+## Apple Pay checkout
+
+Optional: preload Apple's Pay JS in parallel with Guesty's `init.js` when the page offers Apple Pay:
+
+```html
+<script
+  src="https://pay.guesty.com/tokenization/v3/init.js"
+  data-preload-apple-pay="true"
+></script>
+```
+
+```js
+const guestyTokenization = await loadScript({
+  version: 'v3',
+  preloadApplePay: true,
+});
+```
+
+1. Render the hosted form with the selector. When `applePayEnabled: true`, the SDK uses the Apple Pay merchant identifier configured on the payment provider, resolves device availability once the iframe loads, and only enables the Apple Pay tab when the device can pay. If the payment provider has no Apple Pay merchant identifier, Apple Pay stays disabled:
+
+```html
+<div id="guesty-tokenization-container"></div>
+<div id="guesty-apple-pay-button"></div>
+```
+
+```js
+await guestyTokenization.render({
+  containerId: 'guesty-tokenization-container',
+  providerId: 'YOUR_PAYMENT_PROVIDER_ID',
+  applePayEnabled: true,
+  onPaymentMethodChange: (method) => {
+    // method: 'card' | 'apple-pay'
+    // toggle your own UI between card submit and Apple Pay button
+  },
+});
+
+const initialMethod = guestyTokenization.getSelectedPaymentMethod();
+// 'apple-pay' when Apple Pay is available, otherwise 'card'
+```
+
+When Apple Pay is available, it is selected by default once `render()` resolves. Read the initial selection with `getSelectedPaymentMethod()` instead of waiting for `onPaymentMethodChange`, which fires when the guest switches methods.
+
+While Apple Pay is selected, `submit()` rejects. Call `submit()` only when the selected method is `'card'`; Apple Pay payments are completed through the button's `onSubmit` callback.
+
+2. Mount the Apple Pay button on your page when the guest selects Apple Pay:
+
+```js
+const mountResult = await guestyTokenization.applePay.mount({
+  containerId: 'guesty-apple-pay-button',
+  country: 'US',
+  currency: 'USD',
+  total: { label: 'Total', amount: '250.00' },
+  onSubmit: async ({ walletToken }) => {
+    const response = await fetch(
+      'https://your-backend.example/checkout/instant-charge',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          quoteId: 'QUOTE_ID',
+          ratePlanId: 'RATE_PLAN_ID',
+          guest: { firstName: 'John', lastName: 'Doe' },
+          policy: {
+            /* cancellation policy from your quote */
+          },
+          paymentType: 'applePay',
+          walletToken,
+        }),
+      }
+    );
+    const { payment } = await response.json();
+    return response.ok && payment?.status === 'SUCCEEDED';
+  },
+  onCancel: () => {},
+  onError: (err) => console.error(err),
+});
+
+if (mountResult.available) {
+  // mountResult.unmount() when leaving the page
+  // mountResult.update({ total: { label: 'Total', amount: '200.00' } }) when price changes
+}
+```
+
+3. Call `guestyTokenization.destroy()` to tear down the iframe, pending Apple Pay validation, and any mounted button.
+
+Operational setup (domain registration, association file, account enablement) is described in [v3 Reference — Apple Pay prerequisites](https://github.com/guestyorg/tokenization-js/wiki/v3-Reference#apple-pay-prerequisites).
